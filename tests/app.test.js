@@ -56,7 +56,7 @@ test('tag index and tag pages render, link from game pages, and appear in the si
   assert.equal((await get('/tag/nope')).status, 404);
   const game = await (await get('/game/game-3-103')).text();
   assert.match(game, /href="\/tag\/fun"/);
-  assert.match(game, /More Puzzle games/);
+  assert.match(game, /More Racing games/);
   assert.match(game, /wa\.me\/\?text=/);
   assert.match(game, /<title>Game 3 · play free online \| PlayZone<\/title>/);
   const sm = await (await get('/sitemap.xml')).text();
