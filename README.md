@@ -22,8 +22,8 @@ npm test
 - `src/catalog.js` loads the snapshot once per process: slugs, categories, search, related games.
 - `src/render.js` renders home, category, search, favorites and game pages with
   canonical URLs, Open Graph tags and JSON-LD.
-- `src/app.js` is the request handler. `server.js` wraps it for local use;
-  `api/index.js` wraps it for Vercel, where `vercel.json` rewrites every non-static path to it.
+- `src/app.js` is the request handler; `server.js` wraps it in a plain Node HTTP server.
+  Vercel runs the same `server.js` through its Node backend preset.
 - `public/app.js` only adds favorites, recently played, share and fullscreen on top.
 - `.github/workflows/refresh-catalog.yml` refreshes the snapshot daily and commits it.
 

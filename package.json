@@ -3,6 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
+  "main": "server.js",
   "description": "Free browser games portal: server-rendered pages from a snapshot of the GameMonetize catalog.",
   "scripts": {
     "start": "node server.js",

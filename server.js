@@ -1,5 +1,5 @@
-// Local / container entry point. Serves static files from public/ and hands
-// everything else to the shared handler. Vercel uses api/index.js instead.
+// Entry point for local use, containers and Vercel (Node backend preset).
+// Serves static files from public/ and hands everything else to the handler.
 
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';

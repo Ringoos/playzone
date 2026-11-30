@@ -1,7 +1,7 @@
 // In-memory catalog built from the committed snapshot in data/catalog.json.
 // Provides slugs, categories, search, pagination and related-game lookup.
 
-import { readFileSync } from 'node:fs';
+import snapshot from '../data/catalog.json' with { type: 'json' };
 
 export function slugify(text) {
   return String(text)
@@ -140,10 +140,9 @@ export function paginate(list, page = 1, perPage = 48) {
 
 let cached = null;
 
-/** Load the committed snapshot once per process. */
-export function loadCatalog(snapshotUrl = new URL('../data/catalog.json', import.meta.url)) {
+/** Build the catalog from the committed snapshot once per process. */
+export function loadCatalog(data = snapshot) {
   if (cached) return cached;
-  const data = JSON.parse(readFileSync(snapshotUrl, 'utf8'));
   const blocked = new Set((process.env.BLOCKED_GAME_IDS || '').split(',').map(s => s.trim()).filter(Boolean));
   cached = new Catalog(data.games || [], { updated: data.updated || Date.now(), blocked });
   return cached;
