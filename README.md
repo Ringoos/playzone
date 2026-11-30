@@ -55,7 +55,8 @@ runs the tests; the snapshot is refreshed by the GitHub workflow. Set `SITE_ORIG
 so canonical URLs and the sitemap use the public domain.
 
 Environment variables: `GAME_FEED_URL`, `CATALOG_PAGES` (default 40, 100 games each),
-`CATALOG_MAX_GAMES` (default 8000), `BLOCKED_GAME_IDS` (comma separated), `SITE_ORIGIN`.
+`CATALOG_MAX_GAMES` (default 8000), `BLOCKED_GAME_IDS` (comma separated), `SITE_ORIGIN`,
+`GOOGLE_SITE_VERIFICATION` (renders the Search Console meta tag).
 
 ## Notes
 
