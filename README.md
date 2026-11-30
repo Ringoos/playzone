@@ -1,5 +1,7 @@
 # PlayZone
 
+Live: https://playzone-five-olive.vercel.app
+
 Free browser-games portal. Every page is rendered on the server from a committed
 snapshot of the GameMonetize catalog, so the site is fast, indexable and never
 depends on the feed being up at request time.
