@@ -36,6 +36,7 @@ npm test
 | `/` and `/?page=N` | Newest games with discovery shelves |
 | `/game/<slug>` | Game page; old `/game/<id>` links redirect |
 | `/category/<slug>` | Category listing with pagination |
+| `/tags`, `/tag/<slug>` | Tag index and tag listings with pagination |
 | `/search?q=` | Search by title, tags and category |
 | `/favorites`, `/random` | Favorites (localStorage) and a random game |
 | `/api/games`, `/api/game/<slug>`, `/api/categories` | JSON |

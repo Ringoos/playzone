@@ -44,6 +44,26 @@ test('game page renders SEO tags, escapes content and redirects old ids', async 
   assert.equal(old.headers.get('location'), '/game/game-3-103');
 });
 
+test('tag index and tag pages render, link from game pages, and appear in the sitemap', async () => {
+  const idx = await get('/tags');
+  assert.equal(idx.status, 200);
+  assert.match(await idx.text(), /href="\/tag\/fun"/);
+  const tag = await get('/tag/fun?page=2');
+  assert.equal(tag.status, 200);
+  const body = await tag.text();
+  assert.match(body, /Fun games · page 2/);
+  assert.match(body, /60 games/);
+  assert.equal((await get('/tag/nope')).status, 404);
+  const game = await (await get('/game/game-3-103')).text();
+  assert.match(game, /href="\/tag\/fun"/);
+  assert.match(game, /More Puzzle games/);
+  assert.match(game, /wa\.me\/\?text=/);
+  assert.match(game, /<title>Game 3 · play free online \| PlayZone<\/title>/);
+  const sm = await (await get('/sitemap.xml')).text();
+  assert.match(sm, /\/tag\/fun<\/loc>/);
+  assert.match(sm, /\/tags<\/loc>/);
+});
+
 test('unknown game and category return 404 pages', async () => {
   assert.equal((await get('/game/nothing-here')).status, 404);
   assert.equal((await get('/category/nothing')).status, 404);

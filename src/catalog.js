@@ -67,6 +67,28 @@ export class Catalog {
       .map(([name, count]) => ({ name, slug: slugify(name), count }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
     this.byCategorySlug = new Map(this.categories.map(c => [c.slug, c]));
+    const tagCounts = new Map();
+    for (const g of this.games) {
+      for (const t of g.tags) {
+        const slug = slugify(t);
+        if (!slug || slug === 'game') continue;
+        const entry = tagCounts.get(slug) || { name: t.charAt(0).toUpperCase() + t.slice(1), slug, count: 0 };
+        entry.count++;
+        tagCounts.set(slug, entry);
+      }
+    }
+    this.tags = [...tagCounts.values()]
+      .filter(t => t.count >= 2)
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    this.byTagSlug = new Map(this.tags.map(t => [t.slug, t]));
+  }
+
+  tag(slug) {
+    return this.byTagSlug.get(slug) || null;
+  }
+
+  inTag(slug) {
+    return this.games.filter(g => g.tags.some(t => slugify(t) === slug));
   }
 
   get(idOrSlug) {
