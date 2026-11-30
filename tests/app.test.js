@@ -4,6 +4,9 @@ import http from 'node:http';
 import { createHandler } from '../src/app.js';
 import { Catalog } from '../src/catalog.js';
 
+// The handler derives the origin from SITE_ORIGIN when set (as on Vercel); tests expect the local address.
+delete process.env.SITE_ORIGIN;
+
 const raw = (id, title, category = 'Puzzle', tags = []) => ({
   id, title, category, tags, description: `About ${title} <script>`, instructions: 'Use keys',
   url: `https://html5.gamemonetize.co/${id}/`, thumb: `https://img.gamemonetize.com/${id}/512x384.jpg`, width: 800, height: 600,
