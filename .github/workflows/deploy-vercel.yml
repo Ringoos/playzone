@@ -12,6 +12,7 @@ env:
   VERCEL_SCOPE: alisalahecomm-7556s-projects
 jobs:
   deploy:
+    if: github.repository == 'Ringoos/playzone'
     runs-on: ubuntu-latest
     concurrency:
       group: vercel-production

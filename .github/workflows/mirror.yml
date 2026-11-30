@@ -1,0 +1,24 @@
+name: Mirror from Ringoos/playzone
+# Runs only in the deploy mirror repository (alisalah101/https-github.com-Ringoos-playzone),
+# which Vercel is connected to. It copies main from the source repo Ringoos/playzone,
+# so every change there (including the nightly catalog refresh) deploys automatically.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    if: github.repository == 'alisalah101/https-github.com-Ringoos-playzone'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sync main from source
+        run: |
+          git fetch https://github.com/Ringoos/playzone.git main
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ]; then echo "Already in sync"; exit 0; fi
+          git push origin FETCH_HEAD:main
+          echo "Mirrored $(git rev-parse --short FETCH_HEAD)" >> "$GITHUB_STEP_SUMMARY"

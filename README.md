@@ -41,6 +41,12 @@ npm test
 
 ## Deploy on Vercel
 
+Production is deployed by Vercel's Git integration from the mirror repository
+`alisalah101/https-github.com-Ringoos-playzone`, which `.github/workflows/mirror.yml`
+syncs from this repo every 15 minutes (or on demand). Push here; the mirror deploys.
+
+Alternative without the mirror:
+
 Import the GitHub repo in Vercel, or run `npx vercel --prod`. The Vercel build only
 runs the tests; the snapshot is refreshed by the GitHub workflow. Set `SITE_ORIGIN` (for example `https://playzone.vercel.app`)
 so canonical URLs and the sitemap use the public domain.
