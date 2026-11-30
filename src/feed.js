@@ -51,7 +51,7 @@ function sleep(ms) {
 }
 
 /** Fetch one page of the feed with retries; returns [] when it stays empty. */
-export async function fetchPage(page, { feedUrl = DEFAULT_FEED, retries = 6, timeout = 30000, log = () => {} } = {}) {
+export async function fetchPage(page, { feedUrl = DEFAULT_FEED, retries = 4, timeout = 30000, log = () => {} } = {}) {
   const url = new URL(feedUrl);
   url.searchParams.set('num', String(PAGE_SIZE));
   url.searchParams.set('page', String(page));
@@ -61,7 +61,7 @@ export async function fetchPage(page, { feedUrl = DEFAULT_FEED, retries = 6, tim
       const res = await fetch(url, { signal: AbortSignal.timeout(timeout), headers: { 'user-agent': 'PlayZone catalog builder' } });
       if (res.status === 429) {
         log(`page ${page}: rate limited (attempt ${attempt})`);
-        await sleep(4000 * attempt);
+        await sleep(3000 * attempt);
         continue;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

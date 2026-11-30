@@ -41,8 +41,8 @@ npm test
 
 ## Deploy on Vercel
 
-Import the GitHub repo in Vercel, or run `npx vercel --prod`. The build command
-refreshes the snapshot; set `SITE_ORIGIN` (for example `https://playzone.vercel.app`)
+Import the GitHub repo in Vercel, or run `npx vercel --prod`. The Vercel build only
+runs the tests; the snapshot is refreshed by the GitHub workflow. Set `SITE_ORIGIN` (for example `https://playzone.vercel.app`)
 so canonical URLs and the sitemap use the public domain.
 
 Environment variables: `GAME_FEED_URL`, `CATALOG_PAGES` (default 40, 100 games each),
