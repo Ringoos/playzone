@@ -1,6 +1,6 @@
 # PlayZone
 
-Live: https://playzone-five-olive.vercel.app
+Live: https://websity.tech
 
 Free browser-games portal. Every page is rendered on the server from a committed
 snapshot of the GameMonetize catalog, so the site is fast, indexable and never
@@ -50,7 +50,7 @@ syncs from this repo every 15 minutes (or on demand). Push here; the mirror depl
 Alternative without the mirror:
 
 Import the GitHub repo in Vercel, or run `npx vercel --prod`. The Vercel build only
-runs the tests; the snapshot is refreshed by the GitHub workflow. Set `SITE_ORIGIN` (for example `https://playzone.vercel.app`)
+runs the tests; the snapshot is refreshed by the GitHub workflow. Set `SITE_ORIGIN` (`https://websity.tech`)
 so canonical URLs and the sitemap use the public domain.
 
 Environment variables: `GAME_FEED_URL`, `CATALOG_PAGES` (default 40, 100 games each),
