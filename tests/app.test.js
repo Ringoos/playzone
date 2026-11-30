@@ -77,6 +77,13 @@ test('json api paginates, filters and resolves ids', async () => {
   assert.equal((await get('/api/game/zzz')).status, 404);
 });
 
+test('ads.txt is served by the local server', async () => {
+  // On Vercel public/ is static; locally server.js serves it. Both must expose /ads.txt for GameMonetize.
+  const { readFile } = await import('node:fs/promises');
+  const txt = await readFile(new URL('../public/ads.txt', import.meta.url), 'utf8');
+  assert.match(txt, /^google\.com, pub-\d+, DIRECT, f08c47fec0942fa0$/m);
+});
+
 test('sitemap, robots, manifest, random and gzip', async () => {
   const sm = await get('/sitemap.xml');
   assert.equal(sm.status, 200);
