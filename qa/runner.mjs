@@ -120,7 +120,7 @@ let cursor = 0;
 async function worker() {
   while (true) {
     const index = cursor++;
-    if (index >= CONCURRENCY) return;
+    if (index >= games.length) return;
     const game = games[index % games.length];
     results.push(await runSession(browser, game, index + 1));
   }
