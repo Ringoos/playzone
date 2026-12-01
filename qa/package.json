@@ -1,0 +1,12 @@
+{
+  "name": "websity-qa-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node runner.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.56.1"
+  }
+}
