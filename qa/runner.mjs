@@ -5,6 +5,8 @@ import { dirname, resolve } from 'node:path';
 const BASE = (process.env.QA_BASE_URL || 'https://websity.tech').replace(/\/$/, '');
 const CONCURRENCY = Number(process.env.QA_CONCURRENCY || 5);
 const GAME_LIMIT = Number(process.env.QA_GAME_LIMIT || 20);
+const SHARD_COUNT = Number(process.env.QA_SHARD_COUNT || 1);
+const SHARD_INDEX = Number(process.env.QA_SHARD_INDEX || 0);
 const FRAME_WAIT_MS = Number(process.env.QA_FRAME_WAIT_MS || 12_000);
 const REPORT_PATH = resolve(process.env.QA_REPORT_PATH || 'qa-report.json');
 
@@ -13,6 +15,10 @@ if (!Number.isInteger(CONCURRENCY) || CONCURRENCY < 1 || CONCURRENCY > 20) {
 }
 if (!Number.isInteger(GAME_LIMIT) || GAME_LIMIT < 1 || GAME_LIMIT > 100) {
   throw new Error('QA_GAME_LIMIT must be an integer between 1 and 100.');
+}
+if (!Number.isInteger(SHARD_COUNT) || SHARD_COUNT < 1 || SHARD_COUNT > 20
+  || !Number.isInteger(SHARD_INDEX) || SHARD_INDEX < 0 || SHARD_INDEX >= SHARD_COUNT) {
+  throw new Error('Set QA_SHARD_COUNT (1–20) and QA_SHARD_INDEX (0 to count minus 1).');
 }
 
 const blockedHosts = new Set([
@@ -112,7 +118,9 @@ async function runSession(browser, game, sessionNumber) {
   return result;
 }
 
-const games = await getGames();
+const catalogGames = await getGames();
+const games = catalogGames.filter((_, index) => index % SHARD_COUNT === SHARD_INDEX);
+if (games.length === 0) throw new Error('This shard has no games to test.');
 const browser = await chromium.launch({ headless: true });
 const results = [];
 let cursor = 0;
@@ -136,6 +144,8 @@ const report = {
   baseUrl: BASE,
   concurrency: CONCURRENCY,
   gamesSampled: games.length,
+  shardIndex: SHARD_INDEX,
+  shardCount: SHARD_COUNT,
   passed: results.filter(item => item.ok).length,
   failed: results.filter(item => !item.ok).length,
   generatedAt: new Date().toISOString(),
@@ -146,6 +156,7 @@ await writeFile(REPORT_PATH, JSON.stringify(report, null, 2));
 console.log(JSON.stringify({
   baseUrl: report.baseUrl,
   concurrency: report.concurrency,
+  shard: `${report.shardIndex + 1}/${report.shardCount}`,
   passed: report.passed,
   failed: report.failed,
   report: REPORT_PATH,
